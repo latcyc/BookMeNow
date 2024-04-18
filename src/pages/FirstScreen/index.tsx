@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { ContactUs } from "./ContactUs";
 import bgTop from "../../assets/images/bg-top.webp"
-import bgBottom from "../../assets/images/bg-bottom.webp"
+// import bgBottom from "../../assets/images/bg-bottom.webp"
 
 
 const FirstScreen = () => {
