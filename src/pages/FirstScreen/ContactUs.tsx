@@ -145,7 +145,7 @@ export const ContactUs = () => {
 
             <img src={Verifyme} className="w-[300px] mx-auto mb-5" />
 
-            <form ref={formRef} onSubmit={sendEmail} className="flex w-full lg:w-[50vw] flex-col gap-4 mx-auto px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
+            <form ref={formRef} onSubmit={sendEmail} className="flex w-full lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
                 <div>
                     <div className="mb-2 block">
@@ -190,7 +190,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="duration">DURATION (HOW MANY HOURS / MINUTES) <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0`}
+                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
                         name='duration' id='duration' required>
                         <option></option>
                         {["30 Minutes", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "Half Day", "1 Night", "1 Weekend"]
@@ -206,7 +206,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="service_type">SERVICE TYPE <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0`}
+                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
                         name='service_type' id='service_type' required>
                         <option></option>
                         <option>INCALL</option>
@@ -219,7 +219,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="card_amount">AMOUNT <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0`}
+                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
                         name='card_amount' id='card_amount' required>
                         <option></option>
                         {[5, 10, 15, 20, 25, 30, 50, 100, 150, 200, 250, 300, 350, 400, 500]
@@ -296,7 +296,7 @@ export const ContactUs = () => {
                         HIDE THE CODE
                     </Label>
                 </div>
-                <button className='bg-btnColor border-[#000] !py-4 rounded-md font-medium' disabled={isSubmitting} type='submit'> {isSubmitting && <Spinner aria-label="Alternate spinner button example" className='mr-2' size="sm" />}{isSubmitting ? "BOOKING" : "BOOK"}</button>
+                <button className='bg-btnColor border-[#000] !py-4 rounded-md font-medium' disabled={isSubmitting} type='submit'> {isSubmitting && <Spinner color={"#f2b3b8"} aria-label="Alternate spinner button example" className='mr-2' size="sm" />}{isSubmitting ? "BOOKING" : "BOOK"}</button>
             </form>
         </div>
     );
