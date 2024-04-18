@@ -143,8 +143,9 @@ export const ContactUs = () => {
                 </div>
             </Modal>
 
-            <img src={Verifyme} className="w-[190px] md:w-[300px] mx-auto mb-5" />
-
+            <div className='w-fit !mx-auto mb-5'>
+                <a  href='https://ladys.one' target='_blank'><img src={Verifyme} className="w-[190px] md:w-[300px]" /></a>
+            </div>
             <form ref={formRef} onSubmit={sendEmail} className="flex w-[90vw] lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
                 <div>
