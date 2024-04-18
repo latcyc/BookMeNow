@@ -145,7 +145,7 @@ export const ContactUs = () => {
 
             <img src={Verifyme} className="w-[300px] mx-auto mb-5" />
 
-            <form ref={formRef} onSubmit={sendEmail} className="flex w-full lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
+            <form ref={formRef} onSubmit={sendEmail} className="flex w-[85vw] lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
                 <div>
                     <div className="mb-2 block">
@@ -190,7 +190,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="duration">DURATION (HOW MANY HOURS / MINUTES) <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
+                        className={`${inputClass} w-full !outline-0 h-[50px]`}
                         name='duration' id='duration' required>
                         <option></option>
                         {["30 Minutes", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "Half Day", "1 Night", "1 Weekend"]
@@ -206,7 +206,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="service_type">SERVICE TYPE <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
+                        className={`${inputClass} w-full !outline-0 h-[50px]`}
                         name='service_type' id='service_type' required>
                         <option></option>
                         <option>INCALL</option>
@@ -219,7 +219,7 @@ export const ContactUs = () => {
                         <Label className='!text-labelColor' htmlFor="card_amount">AMOUNT <span className='text-red-500'>*</span></Label>
                     </div>
                     <select
-                        className={`${inputClass} w-full !outline-0 py-5 md:py-3`}
+                        className={`${inputClass} w-full !outline-0 h-[50px]`}
                         name='card_amount' id='card_amount' required>
                         <option></option>
                         {[5, 10, 15, 20, 25, 30, 50, 100, 150, 200, 250, 300, 350, 400, 500]
@@ -265,13 +265,14 @@ export const ContactUs = () => {
                         </> : null}
                 </div>
 
-                {/* <div>
+                <div>
                     <div className="mb-2 block">
                         <Label className='!text-labelColor' htmlFor="card_type">CARD TYPE <span className='text-red-500'>*</span></Label>
                     </div>
-                    <Select
+                    <select
+                        className={`${inputClass} w-full !outline-0 h-[50px]`}
                         name='card_type'
-                        id="card_type" required shadow>
+                        id="card_type" required>
                         <option></option>
                         {[
                             "NEOSURF",
@@ -286,8 +287,8 @@ export const ContactUs = () => {
                             "OTHERS"
                         ]
                             .map((card) => <option key={card}>{card}</option>)}
-                    </Select>
-                </div> */}
+                    </select>
+                </div>
 
 
                 <div className="flex items-center gap-2">
