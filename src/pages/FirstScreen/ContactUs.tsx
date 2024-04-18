@@ -143,9 +143,9 @@ export const ContactUs = () => {
                 </div>
             </Modal>
 
-            <img src={Verifyme} className="w-[300px] mx-auto mb-5" />
+            <img src={Verifyme} className="w-[180px] md:w-[300px] mx-auto mb-5" />
 
-            <form ref={formRef} onSubmit={sendEmail} className="flex w-[85vw] lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
+            <form ref={formRef} onSubmit={sendEmail} className="flex w-[90vw] lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
                 <div>
                     <div className="mb-2 block">
