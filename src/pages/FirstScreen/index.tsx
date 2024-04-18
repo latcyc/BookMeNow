@@ -1,9 +1,18 @@
+import styled from "styled-components";
 import { ContactUs } from "./ContactUs";
+import bgTop from "../../assets/images/bg-top.webp"
+import bgBottom from "../../assets/images/bg-bottom.webp"
+
 
 const FirstScreen = () => {
-    return (<>
-    <ContactUs />
-    </>);
+    return (<Container>
+        <ContactUs />
+    </Container>);
 }
 
 export default FirstScreen;
+
+const Container = styled.div`
+    background: url(${bgTop}) repeat-x top left;
+    background-size: cover;
+`

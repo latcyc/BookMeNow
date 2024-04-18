@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Button, Checkbox, Label, TextInput, Select, Spinner, FileInput } from 'flowbite-react';
-import { Modal, notification } from 'antd';
-import Verifyme from "../../assets/images/bookme.png"
+import { Checkbox, Label, Spinner, FileInput } from 'flowbite-react';
+import { Input, Modal, notification } from 'antd';
+import Verifyme from "../../assets/images/logo.webp"
+import email from "../../assets/images/email.png"
 import ImageKit from 'imagekit';
 
+const inputClass = `!border !border-[#000] !bg-[#1c1c1c] rounded-lg text-btnColor placeholder:text-btnColor focus:!shadow-none focus:!border-[#000] hover:!border-[#000] py-3`
 export const ContactUs = () => {
     const [api, contextHolder] = notification.useNotification();
 
     const [errors, setErrors] = useState<Record<string, string | any>>()
-    const inputCodeRef = useRef<HTMLInputElement>(null)
-    const inputCodeRef2 = useRef<HTMLInputElement>(null)
+    const inputCodeRef = useRef<any>(null)
+    const inputCodeRef2 = useRef<any>(null)
 
     useEffect(() => {
         const handleChange = () => {
-            const inputRef1 = inputCodeRef?.current?.value
-            const inputRef2 = inputCodeRef2?.current?.value
+            const inputRef1 = inputCodeRef?.current?.input?.value
+            const inputRef2 = inputCodeRef2?.current?.input?.value
             if (inputRef1 && inputRef2 && (inputRef1 !== inputRef2)) {
                 setErrors(prev => ({ ...prev, "codeErrors": "Codes do not match" }))
             } else {
@@ -23,12 +25,12 @@ export const ContactUs = () => {
             }
         }
 
-        inputCodeRef.current?.addEventListener("input", handleChange)
-        inputCodeRef2.current?.addEventListener("input", handleChange)
+        inputCodeRef.current?.input?.addEventListener("input", handleChange)
+        inputCodeRef2.current?.input?.addEventListener("input", handleChange)
 
         return () => {
-            inputCodeRef.current?.removeEventListener("input", handleChange)
-            inputCodeRef2.current?.removeEventListener("input", handleChange)
+            inputCodeRef.current?.input?.removeEventListener("input", handleChange)
+            inputCodeRef2.current?.input?.removeEventListener("input", handleChange)
         }
     }, [])
 
@@ -131,7 +133,7 @@ export const ContactUs = () => {
             >
                 <div className="pt-7 pb-5 border-t border-gray-200">
                     <div className="mb-2 block">
-                        <Label htmlFor="user_files" value="Upload The Card Image Or Screenshot for Quicker Email Delivery" />
+                        <Label className='!text-labelColor' htmlFor="user_files" value="Upload The Card Image Or Screenshot for Quicker Email Delivery" />
                     </div>
                     <FileInput
                         name='user_files'
@@ -143,119 +145,129 @@ export const ContactUs = () => {
 
             <img src={Verifyme} className="w-[300px] mx-auto mb-5" />
 
-            <form ref={formRef} onSubmit={sendEmail} className="flex w-full lg:w-[50vw] flex-col gap-4 mx-auto px-10 py-7 bg-gray-50">
+            <form ref={formRef} onSubmit={sendEmail} className="flex w-full lg:w-[50vw] flex-col gap-4 mx-auto px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="user_name" value="NAME" />
+                        <Label className='!text-labelColor' htmlFor="user_name" value="NAME" />
                     </div>
-                    <TextInput
+                    <Input
+                        className={`${inputClass}`}
                         name='user_name'
                         id="user_name"
                         type="text"
                         placeholder="-----"
-                        shadow />
+                    />
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="for_who">WHO ARE YOU BOOKING? <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="for_who">WHO ARE YOU BOOKING? <span className='text-red-500'>*</span></Label>
                     </div>
-                    <TextInput
+                    <Input
+                        className={`${inputClass}`}
                         name='for_who'
                         id="for_who"
                         type="text"
                         placeholder="-----"
                         required
-                        shadow />
+                    />
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="user_email">YOUR EMAIL <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="user_email">YOUR EMAIL <span className='text-red-500'>*</span></Label>
                     </div>
-                    <TextInput
+                    <Input
+                        className={`${inputClass}`}
+                        classNames={{ input: inputClass, wrapper: inputClass, groupWrapper: inputClass, affixWrapper: inputClass }}
                         name='user_email'
-                        addon="@" id="user_email" type="email" placeholder="ENTER YOUR EMAIL TO RECIEVE BOOKING QR CODE" required shadow />
+                        prefix={<img src={email} width={25} className='pr-2' />} id="user_email" type="email" placeholder="ENTER YOUR EMAIL TO RECIEVE BOOKING QR CODE" required />
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="duration">DURATION (HOW MANY HOURS / MINUTES) <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="duration">DURATION (HOW MANY HOURS / MINUTES) <span className='text-red-500'>*</span></Label>
                     </div>
-                    <Select
-                        name='duration' id='duration' required shadow>
+                    <select
+                        className={`${inputClass} w-full !outline-0`}
+                        name='duration' id='duration' required>
                         <option></option>
                         {["30 Minutes", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "Half Day", "1 Night", "1 Weekend"]
                             .map((number) => <option key={number}>
                                 {typeof number === "string" ? number : `${number} Hour(s)`}
                             </option>)}
                         <option>OTHERS</option>
-                    </Select>
+                    </select>
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="service_type">SERVICE TYPE <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="service_type">SERVICE TYPE <span className='text-red-500'>*</span></Label>
                     </div>
-                    <Select
-                        name='service_type' id='service_type' required shadow>
+                    <select
+                        className={`${inputClass} w-full !outline-0`}
+                        name='service_type' id='service_type' required>
                         <option></option>
                         <option>INCALL</option>
                         <option>OUTCALL</option>
-                    </Select>
+                    </select>
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="card_amount">AMOUNT <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="card_amount">AMOUNT <span className='text-red-500'>*</span></Label>
                     </div>
-                    <Select
-                        name='card_amount' id='card_amount' required shadow>
+                    <select
+                        className={`${inputClass} w-full !outline-0`}
+                        name='card_amount' id='card_amount' required>
                         <option></option>
                         {[5, 10, 15, 20, 25, 30, 50, 100, 150, 200, 250, 300, 350, 400, 500]
                             .map((number) => <option key={number}>{number}</option>)}
                         <option>OTHERS</option>
-                    </Select>
+                    </select>
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label
+                        <Label className='!text-labelColor'
                             color={(errors && errors["codeErrors"]) ? "failure" : ""}
                             htmlFor="card_code">CARD CODE <span className='text-red-500'>*</span></Label>
                     </div>
-                    <TextInput
+                    <Input
                         ref={inputCodeRef}
+                        className={`${inputClass} ${(errors && errors["codeErrors"]) ? "!border-red-500 focus:!border hover:!border-red-500 focus:!border-red-500" : ""}`}
+                        value={inputCodeRef.current?.input?.value}
                         color={(errors && errors["codeErrors"]) ? "failure" : "gray"}
-                        name='card_code' id="card_code" type="text" placeholder="-------------" required shadow
-                        helperText={(errors && errors["codeErrors"])
-                            ? <>
-                                <span className="font-medium text-xs">{errors["codeErrors"]}</span>
-                            </> : null}
+                        name='card_code' id="card_code" type="text" placeholder="-------------" required
                     />
+                    {(errors && errors["codeErrors"])
+                        ? <>
+                            <span className="font-medium text-xs text-red-400">{errors["codeErrors"]}</span>
+                        </> : null}
                 </div>
 
                 <div>
                     <div className="mb-2 block">
-                        <Label
+                        <Label className='!text-labelColor'
                             color={(errors && errors["codeErrors"]) ? "failure" : ""}
                             htmlFor="confirm_card_code">CONFIRM CARD CODE <span className='text-red-500'>*</span></Label>
                     </div>
-                    <TextInput
+                    <Input
+                        className={`${inputClass} ${(errors && errors["codeErrors"]) ? "!border-red-500 focus:!border hover:!border-red-500 focus:!border-red-500" : ""}`}
+                        value={inputCodeRef2.current?.input?.value}
                         ref={inputCodeRef2}
-                        color={(errors && errors["codeErrors"]) ? "failure" : "gray"}
-                        name='confirm_card_code' id="confirm_card_code" type="text" placeholder="-------------" required shadow
-                        helperText={(errors && errors["codeErrors"])
-                            ? <>
-                                <span className="font-medium text-xs">{errors["codeErrors"]}</span>
-                            </> : null}
+                        name='confirm_card_code' id="confirm_card_code" type="text" placeholder="-------------" required
                     />
+                    {(errors && errors["codeErrors"])
+                        ? <>
+                            <span className="font-medium text-xs text-red-400">{errors["codeErrors"]}</span>
+                        </> : null}
                 </div>
 
-                <div>
+                {/* <div>
                     <div className="mb-2 block">
-                        <Label htmlFor="card_type">CARD TYPE <span className='text-red-500'>*</span></Label>
+                        <Label className='!text-labelColor' htmlFor="card_type">CARD TYPE <span className='text-red-500'>*</span></Label>
                     </div>
                     <Select
                         name='card_type'
@@ -275,16 +287,16 @@ export const ContactUs = () => {
                         ]
                             .map((card) => <option key={card}>{card}</option>)}
                     </Select>
-                </div>
+                </div> */}
 
 
                 <div className="flex items-center gap-2">
                     <Checkbox id="agree" />
-                    <Label htmlFor="agree" className="flex">
+                    <Label className='!text-labelColor flex' htmlFor="agree">
                         HIDE THE CODE
                     </Label>
                 </div>
-                <Button className='py-2' disabled={isSubmitting} type="submit"> {isSubmitting && <Spinner aria-label="Alternate spinner button example" className='mr-2' size="sm" />}{isSubmitting ? "BOOKING" : "BOOK"}</Button>
+                <button className='bg-btnColor border-[#000] !py-4 rounded-md font-medium' disabled={isSubmitting} type='submit'> {isSubmitting && <Spinner aria-label="Alternate spinner button example" className='mr-2' size="sm" />}{isSubmitting ? "BOOKING" : "BOOK"}</button>
             </form>
         </div>
     );

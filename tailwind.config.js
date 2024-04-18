@@ -27,10 +27,13 @@ export default {
         dark100: "#0C0B10",
         dark200: "#151419",
         dark300: "#0D062D",
+        btnColor: "#f2b3b8",
+        bgColor: "#33343b",
+        labelColor: "#939393"
       }
     },
   },
   plugins: [
-    require('flowbite/plugin')
+    // require('flowbite/plugin')
   ],
 }
