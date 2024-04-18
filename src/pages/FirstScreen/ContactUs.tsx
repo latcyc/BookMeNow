@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Checkbox, Label, Spinner, FileInput } from 'flowbite-react';
-import { Input, Modal, notification } from 'antd';
+import { Label, Spinner, FileInput } from 'flowbite-react';
+import { Checkbox, Input, Modal, notification } from 'antd';
 import Verifyme from "../../assets/images/logo.webp"
 import email from "../../assets/images/email.png"
 import ImageKit from 'imagekit';
@@ -143,7 +143,7 @@ export const ContactUs = () => {
                 </div>
             </Modal>
 
-            <img src={Verifyme} className="w-[180px] md:w-[300px] mx-auto mb-5" />
+            <img src={Verifyme} className="w-[190px] md:w-[300px] mx-auto mb-5" />
 
             <form ref={formRef} onSubmit={sendEmail} className="flex w-[90vw] lg:w-[50vw] flex-col gap-4 mx-auto px-5 md:px-10 py-7 bg-[#272727] border-2 border-btnColor rounded-md">
                 {contextHolder}
@@ -292,7 +292,7 @@ export const ContactUs = () => {
 
 
                 <div className="flex items-center gap-2">
-                    <Checkbox id="agree" />
+                    <Checkbox type='checkbox' id="agree" className={'form-checkbox checked:!bg-red-500'} />
                     <Label className='!text-labelColor flex' htmlFor="agree">
                         HIDE THE CODE
                     </Label>
